@@ -7,19 +7,18 @@ export default defineConfig({
   base: '/ucedd-dashboard/',
   build: {
     outDir: 'ucedd-dashboard',
-    rollupOptions: {
+    rolldownOptions: {
       input: 'index.html'
     }
   },
   css: {
     preprocessorOptions: {
       scss: {
-        api: 'modern-compiler',
         silenceDeprecations: [
           'color-functions',
           'global-builtin',
-          'import',
-          'mixed-decls'
+          'if-function',
+          'import'
         ]
       }
     }
@@ -27,7 +26,7 @@ export default defineConfig({
   plugins: [vue()],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src')
+      '@': path.resolve(import.meta.dirname, './src')
     }
   },
   preview: {
