@@ -7,6 +7,7 @@ export default defineConfig({
   base: '/ucedd-dashboard/',
   build: {
     outDir: 'ucedd-dashboard',
+    chunkSizeWarningLimit: 600,
     rolldownOptions: {
       input: 'index.html'
     }
